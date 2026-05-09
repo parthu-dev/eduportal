@@ -1,0 +1,138 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Portal</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial;
+        }
+
+        body{
+            background:#0f172a;
+            color:white;
+            text-align:center;
+        }
+
+        .container{
+            margin-top:120px;
+        }
+
+        h1{
+            font-size:50px;
+            margin-bottom:30px;
+        }
+
+        input{
+            width:300px;
+            padding:15px;
+            font-size:18px;
+            border:none;
+            border-radius:8px;
+            margin-bottom:20px;
+        }
+
+        button{
+            padding:15px 30px;
+            font-size:18px;
+            border:none;
+            border-radius:8px;
+            cursor:pointer;
+        }
+
+        .result{
+            margin-top:50px;
+            background:#1e293b;
+            width:500px;
+            margin-left:auto;
+            margin-right:auto;
+            padding:30px;
+            border-radius:12px;
+        }
+
+        .result p{
+            margin:12px 0;
+            font-size:20px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <nav class="menu">
+    <a href="{% url 'home' %}">Home</a>
+    <a href="{% url 'universities' %}">Universities</a>
+    <a href="{% url 'course' %}">Courses</a>
+    <a href="{% url 'apply' %}">Apply</a>
+    <a href="{% url 'login' %}">Login</a>
+    <a href="{% url 'signup' %}">Sign Up</a>
+    <a href="{% url 'portal' %}">Portal</a>
+</nav>
+
+    <div class="container">
+
+        <h1>🎓 Student Portal</h1>
+
+        <input id="enroll" placeholder="Enter Enrollment Number">
+
+        <br><br>
+
+        <button onclick="searchStudent()">Search</button>
+
+
+        <div class="result" id="studentCard" style="display:none;">
+
+            <p><b>Name:</b> Rahul Sharma</p>
+            <p><b>Course:</b> MBA</p>
+            <p><b>University:</b> IGNOU</p>
+            <p><b>Status:</b> Enrolled</p>
+            <p><b>Certificate:</b> Available</p>
+
+<br><br>
+
+<a href="{% static 'certificate.pdf' %}" download>
+    <button>
+        ⬇ Download Certificate
+    </button>
+</a>
+
+        </div>
+
+    </div>
+
+<script>
+function searchStudent(){
+
+    let enrollment = document.getElementById("enroll").value;
+    let card = document.getElementById("studentCard");
+
+    if(enrollment == "12345"){
+        card.style.display = "block";
+        alert("Student Found: Rahul Sharma");
+    }
+    else{
+        card.style.display = "none";
+        alert("No Record Found");
+    }
+
+    
+}
+
+function downloadCertificate(){
+        window.open("/static/certificate.pdf", "_blank");
+    }
+</script>
+
+<a href="{% url 'home' %}">Home</a>
+<a href="{% url 'universities' %}">Universities</a>
+<a href="{% url 'course' %}">Courses</a>
+
+</body>
+</html>

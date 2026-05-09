@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Universities</title>
+
+    <style>
+
+        body{
+            margin:0;
+            padding:0;
+            font-family:Arial;
+            background:#0f172a;
+            color:white;
+        }
+
+        h1{
+            text-align:center;
+            margin-top:30px;
+        }
+
+        .filters{
+            text-align:center;
+            margin:30px;
+        }
+
+        input, select{
+            padding:10px;
+            margin:10px;
+            border-radius:8px;
+            border:none;
+        }
+
+        .container{
+            width:80%;
+            margin:auto;
+        }
+
+        .card{
+            background:#1e293b;
+            padding:20px;
+            margin:20px 0;
+            border-radius:12px;
+        }
+
+        button{
+            background:#2563eb;
+            color:white;
+            border:none;
+            padding:10px 20px;
+            border-radius:8px;
+            cursor:pointer;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <nav class="menu">
+    <a href="{% url 'home' %}">Home</a>
+    <a href="{% url 'universities' %}">Universities</a>
+    <a href="{% url 'course' %}">Courses</a>
+    <a href="{% url 'apply' %}">Apply</a>
+    <a href="{% url 'login' %}">Login</a>
+    <a href="{% url 'signup' %}">Sign Up</a>
+    <a href="{% url 'portal' %}">Portal</a>
+</nav>
+
+    <h1>Explore Universities</h1>
+
+    <div class="filters">
+
+        <input type="text" placeholder="Search university">
+
+        <select>
+            <option>All Streams</option>
+            <option>Arts</option>
+            <option>Commerce</option>
+            <option>Science</option>
+            <option>MBA</option>
+        </select>
+
+    </div>
+
+
+    <div class="container">
+
+        <div class="card">
+
+            <h2>IGNOU</h2>
+
+            <p>India's leading distance university</p>
+
+            <a href="/course/">
+                <button>View Courses</button>
+            </a>
+
+        </div>
+
+
+        <div class="card">
+
+            <h2>Amity University</h2>
+
+            <p>Online degree programs</p>
+
+            <a href="/course/">
+                <button>View Courses</button>
+            </a>
+
+        </div>
+
+
+        <div class="card">
+
+            <h2>LPU</h2>
+
+            <p>Modern online education</p>
+
+            <a href="/course/">
+                <button>View Courses</button>
+            </a>
+
+        </div>
+
+    </div>
+
+    <a href="{% url 'home' %}">Home</a>
+    <a href="{% url 'course' %}">View Courses</a>
+
+</body>
+</html>
